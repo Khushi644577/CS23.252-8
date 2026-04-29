@@ -1,0 +1,77 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+
+/**
+ *
+ * @author Shanvi and Gyan
+ */
+class Division {
+
+    // Integer Division
+    int divideInt(int a, int b) {
+        if (b == 0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+        return a / b;
+    }
+
+    // Floating-point Division
+    double divideFloat(double a, double b) {
+        if (b == 0.0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+        return a / b;
+    }
+
+    // Division with Remainder
+    int remainder(int a, int b) {
+        if (b == 0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+        return a % b;
+    }
+     // Divide multiple numbers by a given divisor
+    void divideArray(int[] arr, int divisor) {
+        if (divisor == 0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+
+        System.out.println("Results after division:");
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i] + " / " + divisor + " = " + (arr[i] / divisor));
+        }
+    }
+}
+public class Shan11 {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        // TODO code application logic here
+           Division d = new Division();
+
+        try {
+            // Integer division
+            System.out.println("Integer Division: " + d.divideInt(10, 2));
+
+            // Float division
+            System.out.println("Float Division: " + d.divideFloat(10.5, 2.5));
+
+            // Remainder
+            System.out.println("Remainder: " + d.remainder(10, 3));
+
+            // Array division
+            int[] nums = {10, 20, 30, 40};
+            d.divideArray(nums, 2);
+
+            // Uncomment to test exception
+            // System.out.println(d.divideInt(10, 0));
+
+        } catch (ArithmeticException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}
